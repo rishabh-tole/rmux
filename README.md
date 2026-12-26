@@ -9,6 +9,7 @@ It is not a fork. It is the stock cmux nightly, a few settings, and one add-on I
 | File | What it is |
 |---|---|
 | [`threads/`](threads/README.md) | The sidebar add-on, the script that feeds it, and its login item |
+| [`setup.sh`](setup.sh) | Installs cmux if needed and sets all of this up |
 | [`cmux-next.json`](cmux-next.json) | A copy of my cmux settings. The live file is `~/.config/cmux-next/cmux-next.json` |
 
 ## How it works
@@ -68,23 +69,25 @@ cp ~/.config/cmux-next/cmux-next.json ~/projects/rmux/cmux-next.json
 
 ## Set up on a new Mac
 
-Not tested from scratch. Needs Homebrew Python and the cmux NEXT nightly in `/Applications/cmux NIGHTLY.app`.
+Needs Apple silicon and Homebrew Python (`brew install python`).
 
-1. Open cmux and sign in to each account.
-2. Clone this repo to `~/projects/rmux`.
-3. Make `cmux` work in a terminal (it isn't on the path by default). Add this to `~/.zshrc`, then open a new terminal:
-   ```bash
-   alias cmux='"/Applications/cmux NIGHTLY.app/Contents/Resources/bin/cmux"'
-   ```
-4. Copy the settings. This replaces any already there:
-   ```bash
-   cp ~/projects/rmux/cmux-next.json ~/.config/cmux-next/cmux-next.json
-   ```
-5. Install the sidebar, and click **Install** when cmux asks:
-   ```bash
-   cd ~/projects/rmux/threads && cmux ext dev . --once && cmux apps install local/threads
-   ```
-6. Turn on the login item: see [threads/README.md](threads/README.md#login-item).
+```bash
+git clone git@github.com:rishabh-tole/rmux.git ~/projects/rmux && ~/projects/rmux/setup.sh
+```
+
+[`setup.sh`](setup.sh) does the rest, and skips whatever is already done:
+
+1. Downloads the latest cmux nightly if it's missing, and refuses it unless it's signed by cmux's maker.
+2. Puts my settings in place. If different ones are there, it backs them up next to the file first.
+3. Adds the `cmux` command to the `.zshrc` that zsh really uses.
+4. Turns on the login item.
+5. Opens cmux and installs the sidebar. Click **Install** when cmux asks.
+
+Then sign in to each account in cmux. If the script stops because cmux isn't ready, finish cmux's first screens and run it again.
+
+It never updates cmux; cmux does that itself. Each step was tested on its own, but not yet on a real new Mac.
+
+Running it on this Mac puts the repo's settings back, so copy new ones into the repo first (see [Settings I changed](#settings-i-changed)).
 
 ## If something breaks
 

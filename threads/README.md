@@ -2,7 +2,7 @@
 
 The sidebar: every Claude and Codex thread on this Mac, by project, then Recents. For how to use it, see the [main README](../README.md).
 
-The commands here assume the `cmux` alias from the main README.
+The commands here use the `cmux` alias that [`setup.sh`](../setup.sh) adds.
 
 ## Files
 
@@ -45,7 +45,7 @@ Two traps in `view.js`:
 
 ## Login item
 
-Turn it on. The file has my home folder written in it, so change that first if the username differs:
+`setup.sh` turns it on and fills in the right home folder. By hand (the file has mine written in it):
 
 ```bash
 cp ~/projects/rmux/threads/local.rmux.threads.plist ~/Library/LaunchAgents/
