@@ -1,0 +1,82 @@
+{
+  "family": "local.threads",
+  "operations": [
+    {
+      "name": "local.threads.set",
+      "owner": "app:local/threads",
+      "class": "read",
+      "risk": "read",
+      "idempotency": "forbidden",
+      "docs": "Replaces the thread list the sidebar shows. threads.py runs it; nothing else is changed.",
+      "since": "0.1.0",
+      "export": "setThreads",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "threads"
+        ],
+        "properties": {
+          "threads": {
+            "type": "string",
+            "description": "The list, as JSON."
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer"
+          }
+        }
+      },
+      "cli": {
+        "path": "set",
+        "positional": []
+      },
+      "mcp": {
+        "expose": "never"
+      }
+    },
+    {
+      "name": "local.threads.next",
+      "owner": "app:local/threads",
+      "class": "read",
+      "risk": "read",
+      "idempotency": "forbidden",
+      "docs": "Waits up to 20 seconds for the next click that threads.py has to carry out.",
+      "since": "0.1.0",
+      "export": "nextRequest",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "do": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "harness": {
+            "type": "string"
+          }
+        }
+      },
+      "cli": {
+        "path": "next",
+        "positional": []
+      },
+      "mcp": {
+        "expose": "never"
+      }
+    }
+  ]
+}

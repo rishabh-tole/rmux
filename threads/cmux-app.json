@@ -1,0 +1,108 @@
+{
+  "$schema": "https://cmux.dev/schemas/cmux-app/2.json",
+  "manifestVersion": 2,
+  "id": "local/threads",
+  "name": "Threads",
+  "version": "0.1.0",
+  "description": "Every Claude and Codex thread on this Mac, by project, like the Codex app's sidebar.",
+  "engines": {
+    "cmux": "^2.0"
+  },
+  "runtime": {
+    "main": "view.js"
+  },
+  "implements": {
+    "cmux.sidebar/1": {
+      "export": "renderThreads",
+      "title": "Threads",
+      "symbol": "folder"
+    },
+    "cmux.composer.command/1": {
+      "options": {
+        "commands": [
+          {
+            "name": "plan",
+            "description": "Plan before coding",
+            "insert": "Make a short plan for this first: what you'll change, what could break, and any choice you need from me. Don't write code until I say go.\n\nTask: "
+          },
+          {
+            "name": "fix",
+            "description": "Find and fix a bug",
+            "insert": "Find the root cause of this bug before changing anything, then fix it with the smallest change and check that it works.\n\nBug: "
+          },
+          {
+            "name": "explain",
+            "description": "Explain this code",
+            "insert": "Explain in plain English how this works, starting with what it is for: "
+          },
+          {
+            "name": "review-changes",
+            "description": "Review my changes",
+            "insert": "Review my uncommitted changes. List real bugs first, then anything risky or untested. Don't change files yet."
+          },
+          {
+            "name": "tests",
+            "description": "Write tests",
+            "insert": "Write tests for the behaviour that matters most here, run them, and show me the result: "
+          },
+          {
+            "name": "cleanup",
+            "description": "Simplify code",
+            "insert": "Simplify this without changing what it does. Remove dead code and duplication, then run the tests: "
+          },
+          {
+            "name": "catch-up",
+            "description": "Catch me up",
+            "insert": "Catch me up on this project: what changed recently, what is unfinished, and what you'd do next."
+          },
+          {
+            "name": "commit-message",
+            "description": "Write a commit message",
+            "insert": "Write a commit message for my staged changes. Don't commit yet."
+          }
+        ]
+      }
+    },
+    "cmux.composer.chip/1": {
+      "options": {
+        "chips": [
+          {
+            "id": "plan",
+            "label": "Plan before coding",
+            "insert": "Make a short plan for this first: what you'll change, what could break, and any choice you need from me. Don't write code until I say go.\n\nTask: "
+          },
+          {
+            "id": "fix",
+            "label": "Find and fix a bug",
+            "insert": "Find the root cause of this bug before changing anything, then fix it with the smallest change and check that it works.\n\nBug: "
+          },
+          {
+            "id": "review-changes",
+            "label": "Review my changes",
+            "insert": "Review my uncommitted changes. List real bugs first, then anything risky or untested. Don't change files yet."
+          },
+          {
+            "id": "catch-up",
+            "label": "Catch me up",
+            "insert": "Catch me up on this project: what changed recently, what is unfinished, and what you'd do next."
+          }
+        ]
+      }
+    }
+  },
+  "scopes": {
+    "agent_chat:read": "Show which threads are working right now.",
+    "workspace:read": "Know which threads are already open.",
+    "actions:run": "Open the thread you click.",
+    "storage:local": "Remember which workspace shows which thread.",
+    "window_record:read": "Highlight the thread you are looking at."
+  },
+  "files": [
+    "view.js",
+    "catalog.json"
+  ],
+  "catalog": "catalog.json",
+  "cli": {
+    "name": "threads"
+  }
+}
