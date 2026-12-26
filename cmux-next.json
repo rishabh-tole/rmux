@@ -1,0 +1,26 @@
+{
+  "sidebar": { "look": "claude", "groupBy": "folder",
+  "workspaceListApp": "local/threads" },
+  "agentPane": {
+    "emptyChatComposerPosition": "center",
+    "display": { "transcriptLook": "claude" }
+  },
+  "appearance": {   "backgroundRecents": [
+    "hokusai-great-wave",
+    "van-gogh-starry-night",
+    "shader:sakura",
+    "friedrich-forest-moonlight",
+    "hiroshige-kanbara-snow",
+    "van-gogh-almond-blossom",
+    "dore-paradise-lost-book-vi",
+    "none"
+  ],
+  "background": "martin-pandemonium"
+ },
+  "computerUse": { "mode": "askEveryTime" },
+  "agents": {
+    "trust": {
+      "autoTrust": true
+    }
+  }
+}
